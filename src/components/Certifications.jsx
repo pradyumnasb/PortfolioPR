@@ -16,7 +16,7 @@ const Certifications = () => {
       issuer: 'GeeksforGeeks',
       description:
         'Comprehensive Python programming course covering syntax, data structures, and programming paradigms.',
-      date: '2023',
+      date: '2024',
       color: 'from-green-500 to-blue-500',
     },
     {
@@ -24,7 +24,7 @@ const Certifications = () => {
       issuer: 'GeeksforGeeks',
       description:
         'Advanced testing methodologies, automated testing frameworks, and quality assurance practices.',
-      date: '2023',
+      date: '2025',
       color: 'from-purple-500 to-pink-500',
     },
   ];

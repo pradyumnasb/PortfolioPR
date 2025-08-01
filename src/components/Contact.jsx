@@ -1,25 +1,38 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Github, Linkedin } from 'lucide-react';
+import emailjs from 'emailjs-com';
+import { Mail, MapPin, Send, Github, Linkedin } from 'lucide-react';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
+    from_name: '',
+    user_email: '',
     message: ''
   });
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    setFormData({ name: '', email: '', message: '' });
-    alert("Thank you for your message! I'll get back to you soon.");
-  };
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    emailjs.send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      formData,
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    )
+      .then(() => {
+        alert('Thank you for your message! I’ll get back to you soon.');
+        setFormData({ from_name: '', user_email: '', message: '' });
+      })
+      .catch((error) => {
+        console.error('EmailJS Error:', error);
+        alert('Something went wrong. Please try again later.');
+      });
   };
 
   return (
@@ -29,12 +42,12 @@ const Contact = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Get In Touch</h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-teal-500 mx-auto rounded-full mb-6"></div>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Ready to collaborate on your next project? Let's discuss how we can work together to bring your ideas to life.
+            Ready to collaborate on your next project? Let’s discuss how we can work together to bring your ideas to life.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Left Column - Contact Info */}
+          {/* Left Contact Info */}
           <div className="space-y-8">
             <div className="bg-white rounded-2xl p-8 shadow-lg">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Let's Connect</h3>
@@ -45,10 +58,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900">Email</h4>
-                    <a
-                      href="mailto:pradyumn.kurout@gmail.com"
-                      className="text-blue-600 hover:text-blue-800 transition-colors duration-300"
-                    >
+                    <a href="mailto:pradyumn.kurout@gmail.com" className="text-blue-600 hover:text-blue-800 transition-colors duration-300">
                       pradyumn.kurout@gmail.com
                     </a>
                   </div>
@@ -65,41 +75,26 @@ const Contact = () => {
                 </div>
               </div>
 
-              {/* Social Links */}
               <div className="mt-8 pt-8 border-t border-gray-200">
                 <h4 className="font-semibold text-gray-900 mb-4">Follow Me</h4>
                 <div className="flex space-x-4">
-                  <a
-                    href="https://github.com/pradyumnasb"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-gray-900 hover:bg-gray-800 text-white p-3 rounded-xl transition-all duration-300 transform hover:scale-110"
-                  >
+                  <a href="https://github.com/pradyumnasb" target="_blank" rel="noopener noreferrer" className="bg-gray-900 hover:bg-gray-800 text-white p-3 rounded-xl transition-all duration-300 transform hover:scale-110">
                     <Github size={20} />
                   </a>
-                  <a
-                    href="https://linkedin.com/in/pradyumnakrout"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-xl transition-all duration-300 transform hover:scale-110"
-                  >
+                  <a href="https://linkedin.com/in/pradyumnakrout" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-xl transition-all duration-300 transform hover:scale-110">
                     <Linkedin size={20} />
                   </a>
-                  <a
-                    href="mailto:pradyumn.kurout@gmail.com"
-                    className="bg-orange-500 hover:bg-orange-600 text-white p-3 rounded-xl transition-all duration-300 transform hover:scale-110"
-                  >
+                  <a href="mailto:pradyumn.kurout@gmail.com" className="bg-orange-500 hover:bg-orange-600 text-white p-3 rounded-xl transition-all duration-300 transform hover:scale-110">
                     <Mail size={20} />
                   </a>
                 </div>
               </div>
             </div>
 
-            {/* Call to Action */}
             <div className="bg-gradient-to-r from-blue-500 to-teal-500 text-white p-8 rounded-2xl">
               <h3 className="text-xl font-bold mb-4">Ready to Start a Project?</h3>
               <p className="text-blue-100 mb-6">
-                I'm always excited to work on new challenges and innovative projects. Whether you need a full-stack application or want to discuss an idea, I'd love to hear from you!
+                I’m always excited to work on new challenges and innovative projects. Whether you need a full-stack application or want to discuss an idea, I’d love to hear from you!
               </p>
               <div className="flex flex-wrap gap-3">
                 <span className="bg-white/20 px-3 py-1 rounded-full text-sm">Web Development</span>
@@ -110,17 +105,17 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Right Column - Contact Form */}
+          {/* Right Contact Form */}
           <div className="bg-white rounded-2xl p-8 shadow-lg">
             <h3 className="text-2xl font-bold text-gray-900 mb-6">Send Message</h3>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                <label htmlFor="from_name" className="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
                 <input
                   type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
+                  id="from_name"
+                  name="from_name"
+                  value={formData.from_name}
                   onChange={handleChange}
                   required
                   placeholder="Enter your name"
@@ -129,12 +124,12 @@ const Contact = () => {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                <label htmlFor="user_email" className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
                 <input
                   type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
+                  id="user_email"
+                  name="user_email"
+                  value={formData.user_email}
                   onChange={handleChange}
                   required
                   placeholder="Enter your email"
