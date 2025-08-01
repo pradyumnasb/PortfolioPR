@@ -1,142 +1,91 @@
-import React from "react";
-import { IoIosCall } from "react-icons/io";
-import { FaHome } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
-import { FaFacebook, FaTwitter, FaGooglePlusG } from "react-icons/fa";
-import { SiVite } from "react-icons/si";
+import React from 'react';
+import { Heart, Github, Linkedin, Mail } from 'lucide-react';
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="bg-blue-600 text-white px-6 py-12 h-[66rem] sm:h-[60rem] md:h-[30rem]">
-      <div className="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-        <div>
-          <h3 className="text-xl font-semibold mb-4">Clinic Location</h3>
-          <p className="text-sm mb-4">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Laoreet
-            pharetra...
+    <footer className="bg-gray-900 text-white py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid md:grid-cols-3 gap-8">
+          {/* Brand */}
+          <div>
+            <h3 className="text-2xl font-bold text-blue-400 mb-4">Pradyumna Kumar Rout</h3>
+            <p className="text-gray-300 leading-relaxed">
+              Full Stack Developer passionate about creating innovative web solutions 
+              that make a difference.
+            </p>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h4 className="text-lg font-semibold mb-4 text-blue-400">Quick Links</h4>
+            <div className="space-y-2">
+              {['About', 'Skills', 'Projects', 'Experience', 'Certifications', 'Contact'].map((link) => (
+                <button
+                  key={link}
+                  onClick={() => {
+                    const element = document.querySelector(`#${link.toLowerCase()}`);
+                    if (element) {
+                      element.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                  className="block text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
+                  {link}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Contact & Social */}
+          <div>
+            <h4 className="text-lg font-semibold mb-4 text-blue-400">Connect</h4>
+            <div className="space-y-3 mb-6">
+              <a
+                href="mailto:pradyumn.kurout@gmail.com"
+                className="flex items-center text-gray-300 hover:text-blue-400 transition-colors duration-300"
+              >
+                <Mail size={16} className="mr-2" />
+                pradyumn.kurout@gmail.com
+              </a>
+            </div>
+
+            <div className="flex space-x-4">
+              <a
+                href="https://github.com/pradyumnasb"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gray-800 hover:bg-gray-700 p-2 rounded-lg transition-all duration-300 transform hover:scale-110"
+              >
+                <Github size={20} />
+              </a>
+              <a
+                href="https://linkedin.com/in/pradyumnakrout"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gray-800 hover:bg-gray-700 p-2 rounded-lg transition-all duration-300 transform hover:scale-110"
+              >
+                <Linkedin size={20} />
+              </a>
+              <a
+                href="mailto:pradyumn.kurout@gmail.com"
+                className="bg-gray-800 hover:bg-gray-700 p-2 rounded-lg transition-all duration-300 transform hover:scale-110"
+              >
+                <Mail size={20} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Section */}
+        <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center">
+          <p className="text-gray-400 text-sm">
+            © {currentYear} Pradyumna Kumar Rout. All rights reserved.
           </p>
-          <ul className="space-y-2 text-sm">
-            <li className="flex items-center gap-2">
-              <FaHome /> Khordha, Odisha
-            </li>
-            <li className="flex items-center gap-2">
-              <IoIosCall /> +91 8917355202
-            </li>
-            <li className="flex items-center gap-2">
-              <MdEmail /> likutusar@gmail.com
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-xl font-semibold mb-4">More Links</h3>
-          <ul className="text-sm space-y-2">
-            <li>
-              <a href="#" className="hover:underline">
-                About Us
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Our Office
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Delivery
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Our Store
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Guarantee
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Buy Gift Card
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Return Policy
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-xl font-semibold mb-4">More Links</h3>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <a href="#" className="hover:underline">
-                About Us
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Our Office
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Delivery
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Our Store
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Guarantee
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Buy Gift Card
-              </a>
-            </li>
-            <li>
-              <a href="#" className="hover:underline">
-                Return Policy
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-xl font-semibold mb-4">Newsletter</h3>
-          <div className="flex flex-col space-y-4">
-            <input
-              type="email"
-              placeholder="Enter your Email here"
-              className="p-2 rounded border-white border-2 bg-blue-600 text-sm w-2/3 md:w-full"
-            />
-            <button className=" hover:bg-pink-700 text-white py-2 px-4 rounded w-1/2 border-white border-2">
-              Submit Now
-            </button>
-          </div>
-          <p className="mt-6">Stay connected</p>
-          <div className="flex mt-4 space-x-4 text-2xl">
-            <a href="#" className="hover:text-pink-500">
-              <FaFacebook />
-            </a>
-            <a href="#" className="hover:text-pink-500">
-              <FaTwitter />
-            </a>
-            <a href="#" className="hover:text-pink-500">
-              <FaGooglePlusG />
-            </a>
-            <a href="#" className="hover:text-pink-500">
-              <SiVite />
-            </a>
-          </div>
+          <p className="flex items-center text-gray-400 text-sm mt-4 sm:mt-0">
+            Made with <Heart size={16} className="mx-1 text-red-500" /> using React & Tailwind CSS
+          </p>
         </div>
       </div>
     </footer>

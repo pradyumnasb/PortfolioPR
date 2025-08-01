@@ -1,41 +1,89 @@
-import React from "react";
-import logo from "../assets/logo.jpeg";
+import React, { useState, useEffect } from 'react';
+import { Menu, X } from 'lucide-react';
 
 const Header = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navLinks = [
+    { href: '#home', label: 'Home' },
+    { href: '#about', label: 'About' },
+    { href: '#skills', label: 'Skills' },
+    { href: '#projects', label: 'Projects' },
+    { href: '#experience', label: 'Experience' },
+    { href: '#certifications', label: 'Certifications' },
+    { href: '#contact', label: 'Contact' },
+  ];
+
+  const scrollToSection = (href) => {
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsOpen(false);
+  };
+
   return (
-    <nav className="bg-white fixed top-0 left-0 w-full z-50 shadow-md">
-      <div className="bg-white flex h-[5rem] justify-between items-center p-10 shadow-md ">
-      <div className="">
-        <img src={logo} alt="Logo" className="w-20" />
-      </div>
-      <div className="flex gap-8">
-        <a href="#" className="text-blue-600">
-          Home
-        </a>
-        <a href="#" className="text-blue-600">
-          About
-        </a>
-        <a href="#" className="text-blue-600">
-          Service
-        </a>
-        <a href="#" className="text-blue-600">
-          Team
-        </a>
-        <a href="#" className="text-blue-600">
-          Gallery
-        </a>
-        <a href="#" className="text-blue-600">
-          Testimonial
-        </a>
-        <a href="#" className="text-blue-600">
-          Blog
-        </a>
-        <a href="#" className="text-blue-600">
-          Contact
-        </a>
-      </div>
-    </div>
-    </nav>
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      scrolled ? 'bg-white shadow-lg' : 'bg-transparent'
+    }`}>
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center py-4">
+          <div className="text-2xl font-bold text-blue-600">
+            Pradyumna
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex space-x-8">
+            {navLinks.map((link) => (
+              <button
+                key={link.href}
+                onClick={() => scrollToSection(link.href)}
+                className={`transition-colors duration-300 hover:text-blue-600 ${
+                  scrolled ? 'text-gray-700' : 'text-white'
+                }`}
+              >
+                {link.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            className={`md:hidden transition-colors duration-300 ${
+              scrolled ? 'text-gray-700' : 'text-white'
+            }`}
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isOpen && (
+          <div className="md:hidden bg-white shadow-lg rounded-lg mt-2 py-4">
+            {navLinks.map((link) => (
+              <button
+                key={link.href}
+                onClick={() => scrollToSection(link.href)}
+                className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors duration-300"
+              >
+                {link.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </nav>
+    </header>
   );
 };
 
